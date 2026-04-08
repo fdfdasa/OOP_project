@@ -80,21 +80,21 @@ public class Mission {
         } else if (member instanceof Engineer) {
             Engineer engineer = (Engineer) member;
             System.out.println("Choose a crew member to boost defense:");
-            CrewMember target = chooseCrweMember();
+            CrewMember target = chooseCrewMember();
             engineer.boostDefense(target);
             System.out.println(member.getId() + " boosts " + target.getId() + "'s defense!");
 
         } else if (member instanceof Medic) {
             Medic medic = (Medic) member;
             System.out.println("Choose a crew member to heal:");
-            CrewMember target = chooseCrweMember();
+            CrewMember target = chooseCrewMember();
             medic.heal(target);
             System.out.println(member.getId() + " heals " + target.getId() + " for " + (int)(target.getMaxHp() * 0.3) + " HP!");
 
         } else if (member instanceof Scientist) {
             Scientist scientist = (Scientist) member;
             System.out.println("Choose a crew member to boost attack:");
-            CrewMember target = chooseCrweMember();
+            CrewMember target = chooseCrewMember();
             scientist.boostAttack(target);
             System.out.println(member.getId() + " boosts " + target.getId() + "'s attack power!");
 
@@ -150,7 +150,7 @@ public class Mission {
         return alive.get(alive.size() - 1);
     }
 
-    private CrewMember chooseCrweMember() {
+    private CrewMember chooseCrewMember() {
         List<CrewMember> alive = squad.getAliveMembers();
         for (int i = 0; i < alive.size(); i++) {
             System.out.println((i + 1) + ". " + alive.get(i).getId() + " HP: " + alive.get(i).getHp());
