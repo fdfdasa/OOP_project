@@ -1,18 +1,21 @@
 package com.example.oopproject.playerJob;
 
 public class Soldier extends CrewMember {
+    private int[] enrageAtkBuff = {1, 2, 3, 5};
+    private boolean hasEnraged = false;
 
-    public Soldier(String id, int hp, int maxHp, int attackPower, int exp, int level, int skillPoints, int energy) {
-        super(id, hp, maxHp, attackPower, exp, level, skillPoints, energy);
-    }
-
-    public boolean isEnrage(int hp) {
-        // Returns true if HP is below 30% of max — triggers enrage state
-        return hp < (int)(getMaxHp() * 0.3);
+    public Soldier(String id, int energy) {
+        super(id, energy);
+        maxHpProgression = new int[]{15, 20, 25, 30};
+        attackProgression = new int[]{4, 6, 8, 10};
+        initStats();
     }
 
     public void enrage() {
-        // Increases own attack power by 0.5%
-        attackPower += (int)(attackPower * 0.005);
+        // When HP is below 50%, increase self Atk (Activate once)
+        if (!hasEnraged && getHp() < (maxHp * 0.5)) {
+            attackPower += enrageAtkBuff[level];
+            hasEnraged = true;
+        }
     }
 }

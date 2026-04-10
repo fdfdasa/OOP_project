@@ -8,6 +8,7 @@ import java.util.List;
 public class Storage {
 
     private static final int MAX_CREW = 10;
+    private static final int MAX_ENERGY = 100;
     private List<CrewMember> crewList = new ArrayList<>();
 
     public enum Role {
@@ -34,19 +35,19 @@ public class Storage {
         CrewMember member;
         switch (role) {
             case PILOT:
-                member = new Pilot(id, 100, 100, 30, 0, 1, 3, 100);
+                member = new Pilot(id, MAX_ENERGY);
                 break;
             case ENGINEER:
-                member = new Engineer(id, 120, 120, 20, 0, 1, 3, 100);
+                member = new Engineer(id, MAX_ENERGY);
                 break;
             case MEDIC:
-                member = new Medic(id, 90, 90, 15, 0, 1, 3, 100);
+                member = new Medic(id, MAX_ENERGY);
                 break;
             case SCIENTIST:
-                member = new Scientist(id, 85, 85, 25, 0, 1, 3, 100);
+                member = new Scientist(id, MAX_ENERGY);
                 break;
             case SOLDIER:
-                member = new Soldier(id, 130, 130, 35, 0, 1, 3, 100);
+                member = new Soldier(id, MAX_ENERGY);
                 break;
             default:
                 throw new IllegalArgumentException("Unknown role: " + role);

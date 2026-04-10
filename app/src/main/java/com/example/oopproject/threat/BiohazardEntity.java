@@ -7,15 +7,12 @@ public class BiohazardEntity extends Threat {
 
     private double resistance;
 
-    public BiohazardEntity(String name, int health, int maxHealth, int attackPower) {
-        super(name, health, maxHealth, attackPower);
+    public BiohazardEntity(String name, int maxHealth, int attackPower) {
+        super(name, maxHealth, attackPower);
         this.resistance = 0.8;
     }
 
-    public double getResistance() {
-        return resistance;
-    }
-
+    @Override
     public void takeDamage(int damage, CrewMember attacker) {
         int actualDamage;
         if (attacker instanceof Medic) {

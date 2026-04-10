@@ -1,13 +1,17 @@
 package com.example.oopproject.playerJob;
 
 public class Scientist extends CrewMember {
+    private int[] boostProgression = {1, 2, 3, 4};
 
-    public Scientist(String id, int hp, int maxHp, int attackPower, int exp, int level, int skillPoints, int energy) {
-        super(id, hp, maxHp, attackPower, exp, level, skillPoints, energy);
+    public Scientist(String id, int energy) {
+        super(id, energy);
+        maxHpProgression = new int[]{10, 15, 20, 25};
+        attackProgression = new int[]{2, 3, 4, 5};
+        initStats();
     }
 
     public void boostAttack(CrewMember member) {
-        // Temporarily boosts another crew member's attack power by 10
-        member.attackPower += 10;
+        // Increases Atk based on level progression
+        member.attackPower += boostProgression[level];
     }
 }

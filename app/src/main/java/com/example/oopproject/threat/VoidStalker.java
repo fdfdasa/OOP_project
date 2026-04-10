@@ -6,14 +6,11 @@ public class VoidStalker extends Threat {
 
     private double resistance;
 
-    public VoidStalker(String name, int health, int maxHealth, int attackPower) {
-        super(name, health, maxHealth, attackPower);
+    public VoidStalker(String name, int maxHealth, int attackPower) {
+        super(name, maxHealth, attackPower);
         this.resistance = 0.35;
     }
 
-    public double getResistance() {
-        return resistance;
-    }
 
     public void takeDamage(int damage, CrewMember attacker) {
         int actualDamage = (int)(damage * (1 - resistance));

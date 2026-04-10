@@ -1,14 +1,17 @@
 package com.example.oopproject.playerJob;
 
 public class Medic extends CrewMember {
+    private int[] healProgression = {3, 5, 8, 10};
 
-    public Medic(String id, int hp, int maxHp, int attackPower, int exp, int level, int skillPoints, int energy) {
-        super(id, hp, maxHp, attackPower, exp, level, skillPoints, energy);
+    public Medic(String id, int energy) {
+        super(id, energy);
+        maxHpProgression = new int[]{5, 10, 15, 20};
+        attackProgression = new int[]{1, 2, 3, 4};
+        initStats();
     }
 
     public void heal(CrewMember member) {
-        // Heals a crew member by 30% of their max HP
-        int healAmount = (int)(member.getMaxHp() * 0.3);
-        member.setHp(Math.min(member.getHp() + healAmount, member.getMaxHp()));
+        // Recovers HP based on level progression
+        member.setHp(member.getHp() + healProgression[level]);
     }
 }

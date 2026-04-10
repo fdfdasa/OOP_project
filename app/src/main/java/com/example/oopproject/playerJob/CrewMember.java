@@ -4,93 +4,62 @@ import com.example.oopproject.threat.Threat;
 
 public abstract class CrewMember {
     protected String id;
-    protected int hp;
-    protected int maxHp;
-    protected int attackPower;
     protected int exp;
     protected int level;
     protected int skillPoints;
     protected int energy;
 
-    public CrewMember(String id, int hp, int maxHp, int attackPower, int exp, int level, int skillPoints, int energy) {
+    protected int hp;
+    protected int maxHp;
+    protected int attackPower;
+
+    // Stat progressions initialized by subclasses: [Lv0, Lv1, Lv2, Lv3]
+    protected int[] maxHpProgression;
+    protected int[] attackProgression;
+
+    public CrewMember(String id, int energy) {
         this.id = id;
-        this.hp = hp;
-        this.maxHp = maxHp;
-        this.attackPower = attackPower;
-        this.exp = exp;
-        this.level = level;
-        this.skillPoints = skillPoints;
         this.energy = energy;
+        this.level = 0;
+        this.exp = 0;
+        this.skillPoints = 5; // Initial SP
     }
 
-    public String getId() {
-        return id;
+    protected void initStats() {
+        this.maxHp = maxHpProgression[0];
+        this.hp = this.maxHp;
+        this.attackPower = attackProgression[0];
     }
 
-    public int getHp() {
-        return hp;
+    public void gainExp(int amount) {
+        int[] xpRequired = {3, 5, 10, 0}; // 0 at the end because Lv3 is max
+        this.exp += amount;
+
+        while (level < 3 && exp >= xpRequired[level]) {
+            exp -= xpRequired[level];
+            level++;
+            updateStatsForLevel();
+        }
+
+        if (level == 3) {
+            exp = 0; // Cap exp at max level
+        }
     }
 
-    public int getMaxHp() {
-        return maxHp;
-    }
-
-    public int getAttackPower() {
-        return attackPower;
-    }
-
-    public int getExp() {
-        return exp;
-    }
-
-    public int getLevel() {
-        return level;
-    }
-
-    public int getSkillPoints() {
-        return skillPoints;
-    }
-
-    public int getEnergy() {
-        return energy;
-    }
-
-    public void setHp(int hp) {
-        this.hp = hp;
-    }
-
-    public void setExp(int exp) {
-        this.exp = exp;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-    }
-
-    public void setSkillPoints(int skillPoints) {
-        this.skillPoints = skillPoints;
-    }
-
-    public void setEnergy(int energy) {
-        this.energy = energy;
-    }
-
-    public void levelUp() {
-        level++;
-        maxHp += 10;
-        hp = maxHp;
-        attackPower += 5;
-        skillPoints += 5;
-        energy += 5;
+    protected void updateStatsForLevel() {
+        int oldMaxHp = maxHp;
+        maxHp = maxHpProgression[level];
+        attackPower = attackProgression[level];
+        // Heal by the amount of Max HP gained
+        hp += Math.max(0, maxHp - oldMaxHp);
     }
 
     public void attack(Threat threat) {
-        threat.takeDamage(attackPower, this);
-    }
+        // This now triggers the resistance logic in your Threat subclasses
+        threat.takeDamage(this.attackPower, this);
 
-    public void defend(int reduceAmount) {
-        int reduced = Math.max(0, getHp() - reduceAmount);
-        setHp(reduced);
+        // Basic attack still gains 1 SP (Max 10)
+        skillPoints = Math.min(10, skillPoints + 1);
     }
 
     public void takeDamage(int damage) {
@@ -98,19 +67,24 @@ public abstract class CrewMember {
         setHp(newHp);
     }
 
-    public void gainExp(int exp) {
-        setExp(getExp() + exp);
-    }
-
     public boolean isAlive() {
         return getHp() > 0;
     }
 
-    public void revive() {
-        setHp(getMaxHp() / 2); // revive at 50% HP
-    }
+    // --- Getters & Setters ---
+    public String getId() { return id; }
+    public int getExp() { return exp; }
+    public int getLevel() { return level; }
+    public int getSkillPoints() { return skillPoints; }
+    public int getEnergy() { return energy; }
+    public int getHp() { return hp; }
+    public int getMaxHp() { return maxHp; }
+    public int getAttackPower() { return attackPower; }
 
-    public void heal() {
-        setHp(Math.min(getHp() + 20, getMaxHp())); // base self-heal of 20
-    }
+    public void setExp(int exp) { this.exp = exp; }
+    public void setLevel(int level) { this.level = level; }
+    public void setSkillPoints(int skillPoints) { this.skillPoints = skillPoints; }
+    public void setEnergy(int energy) { this.energy = energy; }
+    public void setHp(int hp) { this.hp = Math.max(0, Math.min(hp, maxHp)); }
+    public void setMaxHp(int maxHp) { this.maxHp = maxHp; }
 }

@@ -8,11 +8,16 @@ public abstract class Threat {
     private int maxHealth;
     protected int attackPower;
 
-    public Threat(String name, int health, int maxHealth, int attackPower) {
+    // Simplified constructor: health starts at maxHealth automatically
+    public Threat(String name, int maxHealth, int attackPower) {
         this.name = name;
-        this.health = health;
         this.maxHealth = maxHealth;
+        this.health = maxHealth;
         this.attackPower = attackPower;
+    }
+
+    public boolean isDefeated() {
+        return health <= 0;
     }
 
     public String getName() {
@@ -44,14 +49,9 @@ public abstract class Threat {
         this.attackPower = attackPower;
     }
 
-    public void takeNormalDamage(int damage) {
-        int newHealth = Math.max(0, health - damage);
-        setHealth(newHealth);
-    }
-
     public abstract void takeDamage(int damage, CrewMember attacker);
 
-    public boolean isDefeated() {
-        return health <= 0;
+    public void takeNormalDamage(int damage) {
+        this.health = Math.max(0, this.health - damage);
     }
 }

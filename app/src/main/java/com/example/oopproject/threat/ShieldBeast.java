@@ -7,8 +7,8 @@ public class ShieldBeast extends Threat {
 
     private double resistance;
 
-    public ShieldBeast(String name, int health, int maxHealth, int attackPower) {
-        super(name, health, maxHealth, attackPower);
+    public ShieldBeast(String name, int maxHealth, int attackPower) {
+        super(name, maxHealth, attackPower);
         this.resistance = 0.8;
     }
 

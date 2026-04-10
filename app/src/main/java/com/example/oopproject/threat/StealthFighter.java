@@ -7,14 +7,11 @@ public class StealthFighter extends Threat {
 
     private double resistance;
 
-    public StealthFighter(String name, int health, int maxHealth, int attackPower) {
-        super(name, health, maxHealth, attackPower);
+    public StealthFighter(String name, int maxHealth, int attackPower) {
+        super(name, maxHealth, attackPower);
         this.resistance = 0.8; // 80% resistance against Pilot
     }
 
-    public double getResistance() {
-        return resistance;
-    }
 
     public void takeDamage(int damage, CrewMember attacker) {
         int actualDamage;
