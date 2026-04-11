@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="background_dark">#0D0D1A</color>
+    <color name="primary_cyan">#00E5FF</color>
+    <color name="secondary_text">#BDC3C7</color> <!-- Improved contrast from #7B8FA1 -->
+    <color name="button_background">#1C2A38</color>
+    <color name="list_background">#111827</color>
+    <color name="log_text">#A8D8A8</color>
 </resources>

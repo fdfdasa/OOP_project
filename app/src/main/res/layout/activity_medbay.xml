@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#0D0D1A">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MEDBAY"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#00E5FF"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvSlotsRemaining"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Slots remaining today: 2"
+        android:textSize="14sp"
+        android:textColor="#BB86FC"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap an injured crew member to treat them (restores full HP)"
+        android:textSize="12sp"
+        android:textColor="#7B8FA1"
+        android:layout_marginBottom="16dp"/>
+
+    <ListView
+        android:id="@+id/lvMedbayQueue"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#111827"
+        android:dividerHeight="1dp"
+        android:divider="#1C2A38"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="← Back"
+        android:textSize="14sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"/>
+
+</LinearLayout>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#0D0D1A">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MISSION SELECT"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#00E5FF"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvSquadInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Squad ready: 0 alive members"
+        android:textSize="13sp"
+        android:textColor="#7B8FA1"
+        android:layout_marginBottom="24dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose a threat to face:"
+        android:textSize="14sp"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnArmoredDrone"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="🤖  Armored Drone  (weak to non-Engineer)"
+        android:textSize="13sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnBiohazard"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="☣️  Biohazard Entity  (weak to non-Medic)"
+        android:textSize="13sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnPsionic"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="🧠  Psionic Swarmer  (weak to non-Scientist)"
+        android:textSize="13sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnShieldBeast"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="🛡️  Shield Beast  (weak to non-Soldier)"
+        android:textSize="13sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnStealth"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="👁️  Stealth Fighter  (weak to non-Pilot)"
+        android:textSize="13sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="8dp"/>
+
+    <Button
+        android:id="@+id/btnVoidStalker"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="🌑  Void Stalker  (35% resist all)"
+        android:textSize="13sp"
+        android:backgroundTint="#2A1C38"
+        android:textColor="#BB86FC"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="← Back"
+        android:textSize="14sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"/>
+
+</LinearLayout>

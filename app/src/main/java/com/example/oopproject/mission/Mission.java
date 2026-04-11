@@ -26,7 +26,7 @@ public class Mission {
 
     public void start() {
         System.out.println("=== Mission Started ===");
-        System.out.println("Threat: " + threat.getName());
+        System.out.println("Threat: " + threat.getName() + " | HP: " + threat.getHealth() + "/" + threat.getMaxHealth());
         while (!isFinished()) {
             turnNumber++;
             System.out.println("\n--- Turn " + turnNumber + " ---");
@@ -36,11 +36,20 @@ public class Mission {
     }
 
     public void executeTurn() {
-        // Refill one skill point for the whole team at the start of each turn
+        // Tick Scientist buffs at the start of each turn
         for (CrewMember member : squad.getAliveMembers()) {
-            member.setSkillPoints(member.getSkillPoints() + 1);
+            if (member instanceof Scientist) {
+                ((Scientist) member).tickBuffs();
+            }
         }
+
+        // Refill 1 SP for each alive member
+        for (CrewMember member : squad.getAliveMembers()) {
+            member.setSkillPoints(Math.min(10, member.getSkillPoints() + 1));
+        }
+
         crewTurn();
+
         if (!threat.isDefeated()) {
             threatTurn();
         }
@@ -49,26 +58,52 @@ public class Mission {
     public void crewTurn() {
         for (CrewMember member : squad.getAliveMembers()) {
             if (threat.isDefeated()) break;
-            System.out.println("\n" + member.getId() + "'s turn | HP: " + member.getHp() + "/" + member.getMaxHp() + " | SP: " + member.getSkillPoints());
-            System.out.println("1. Basic Attack");
-            System.out.println("2. Use Skill (costs 1 SP)");
-            int choice = getPlayerChoice(1, 2);
 
-            if (choice == 1) {
-                member.attack(threat);
-                System.out.println(member.getId() + " attacks " + threat.getName() + " for " + member.getAttackPower() + " damage!");
-                System.out.println(threat.getName() + " HP: " + threat.getHealth() + "/" + threat.getMaxHealth());
+            System.out.println("\n" + member.getId() + "'s turn | HP: " + member.getHp() + "/" + member.getMaxHp()
+                    + " | SP: " + member.getSkillPoints() + " | ATK: " + member.getAttackPower());
+
+            // Soldier has no choosable skill — skip skill menu for them
+            if (member instanceof Soldier) {
+                System.out.println("1. Basic Attack");
+                int choice = getPlayerChoice(1, 1);
+                performBasicAttack(member);
             } else {
-                if (member.getSkillPoints() <= 0) {
-                    System.out.println("Not enough skill points! Basic attacking instead.");
-                    member.attack(threat);
+                System.out.println("1. Basic Attack");
+                System.out.println("2. Use Skill (costs 1 SP)");
+                int choice = getPlayerChoice(1, 2);
+
+                if (choice == 1) {
+                    performBasicAttack(member);
                 } else {
-                    useSkill(member);
-                    member.setSkillPoints(member.getSkillPoints() - 1);
+                    if (member.getSkillPoints() <= 0) {
+                        System.out.println("Not enough SP! Basic attacking instead.");
+                        performBasicAttack(member);
+                    } else {
+                        useSkill(member);
+                        member.setSkillPoints(member.getSkillPoints() - 1);
+                    }
                 }
-                // Turn ends after skill use regardless
             }
         }
+    }
+
+    private void performBasicAttack(CrewMember member) {
+        if (member instanceof Pilot) {
+            // Pilot hits the single threat 3 times: 1 selected + 2 "random" (same threat)
+            Pilot pilot = (Pilot) member;
+            System.out.println(member.getId() + " attacks " + threat.getName() + " (main hit)!");
+            pilot.attack(threat);
+            System.out.println(member.getId() + " strikes again! (random hit 1)");
+            pilot.attack(threat);
+            if (!threat.isDefeated()) {
+                System.out.println(member.getId() + " strikes again! (random hit 2)");
+                pilot.attack(threat);
+            }
+        } else {
+            member.attack(threat);
+            System.out.println(member.getId() + " attacks " + threat.getName() + " for " + member.getAttackPower() + " damage!");
+        }
+        System.out.println(threat.getName() + " HP: " + threat.getHealth() + "/" + threat.getMaxHealth());
     }
 
     private void useSkill(CrewMember member) {
@@ -76,38 +111,34 @@ public class Mission {
             Pilot pilot = (Pilot) member;
             pilot.extraAttack(threat);
             System.out.println(member.getId() + " uses Extra Attack on " + threat.getName() + "!");
+            System.out.println(threat.getName() + " HP: " + threat.getHealth() + "/" + threat.getMaxHealth());
 
         } else if (member instanceof Engineer) {
             Engineer engineer = (Engineer) member;
             System.out.println("Choose a crew member to boost defense:");
             CrewMember target = chooseCrewMember();
             engineer.boostDefense(target);
-            System.out.println(member.getId() + " boosts " + target.getId() + "'s defense!");
+            System.out.println(member.getId() + " boosts " + target.getId() + "'s max HP by 20%! (now " + target.getMaxHp() + ")");
 
         } else if (member instanceof Medic) {
             Medic medic = (Medic) member;
             System.out.println("Choose a crew member to heal:");
             CrewMember target = chooseCrewMember();
+            int hpBefore = target.getHp();
             medic.heal(target);
-            System.out.println(member.getId() + " heals " + target.getId() + " for " + (int)(target.getMaxHp() * 0.3) + " HP!");
+            System.out.println(member.getId() + " heals " + target.getId() + " for " + (target.getHp() - hpBefore) + " HP! (now " + target.getHp() + ")");
 
         } else if (member instanceof Scientist) {
             Scientist scientist = (Scientist) member;
             System.out.println("Choose a crew member to boost attack:");
             CrewMember target = chooseCrewMember();
             scientist.boostAttack(target);
-            System.out.println(member.getId() + " boosts " + target.getId() + "'s attack power!");
-
-        } else if (member instanceof Soldier) {
-            Soldier soldier = (Soldier) member;
-            soldier.enrage();
-            System.out.println(member.getId() + " enrages! Attack power increased!");
         }
+        // Soldier is handled automatically — no case needed here
     }
 
     public void threatTurn() {
         System.out.println("\n" + threat.getName() + "'s turn!");
-        // 40% chance AOE, 60% chance single target
         if (random.nextDouble() < 0.4) {
             threatAOE();
         } else {
@@ -133,7 +164,6 @@ public class Mission {
     }
 
     private CrewMember chooseThreatTarget() {
-        // Engineer: 0.55, Pilot: 0.25, others split 0.20 across remaining 3
         List<CrewMember> alive = squad.getAliveMembers();
         double roll = random.nextDouble();
         double cumulative = 0;
@@ -142,18 +172,18 @@ public class Mission {
             double weight;
             if (member instanceof Engineer) weight = 0.55;
             else if (member instanceof Pilot) weight = 0.25;
-            else weight = 0.20 / 3.0; // split evenly among Medic, Scientist, Soldier
+            else weight = 0.20 / 3.0;
             cumulative += weight;
             if (roll < cumulative) return member;
         }
-        // Fallback — return last alive member
         return alive.get(alive.size() - 1);
     }
 
     private CrewMember chooseCrewMember() {
         List<CrewMember> alive = squad.getAliveMembers();
         for (int i = 0; i < alive.size(); i++) {
-            System.out.println((i + 1) + ". " + alive.get(i).getId() + " HP: " + alive.get(i).getHp());
+            System.out.println((i + 1) + ". " + alive.get(i).getId()
+                    + " HP: " + alive.get(i).getHp() + "/" + alive.get(i).getMaxHp());
         }
         int choice = getPlayerChoice(1, alive.size());
         return alive.get(choice - 1);

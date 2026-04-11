@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#0D0D1A">
+
+    <TextView
+        android:id="@+id/tvDay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Day 1"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#00E5FF"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvSquadStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Squad: 0/0 alive"
+        android:textSize="13sp"
+        android:textColor="#7B8FA1"
+        android:layout_marginBottom="2dp"/>
+
+    <TextView
+        android:id="@+id/tvMedbayStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Medbay queue: 0 | Slots: 2"
+        android:textSize="13sp"
+        android:textColor="#7B8FA1"
+        android:layout_marginBottom="32dp"/>
+
+    <Button
+        android:id="@+id/btnStorage"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="📦  Storage — Recruit Crew"
+        android:textSize="15sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnSquad"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="👥  Squad — Manage Active Team"
+        android:textSize="15sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnSimulator"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="⚙️  Simulator — Train Crew"
+        android:textSize="15sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnMedbay"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="🏥  Medbay — Treat Injured"
+        android:textSize="15sp"
+        android:backgroundTint="#1C2A38"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnMission"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="🚀  Mission — Launch Attack"
+        android:textSize="15sp"
+        android:backgroundTint="#00E5FF"
+        android:textColor="#0D0D1A"
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/btnNextDay"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="⏭  Next Day"
+        android:textSize="14sp"
+        android:backgroundTint="#2A1C38"
+        android:textColor="#BB86FC"/>
+
+</LinearLayout>

@@ -11,11 +11,23 @@ public class Soldier extends CrewMember {
         initStats();
     }
 
-    public void enrage() {
-        // When HP is below 50%, increase self Atk (Activate once)
-        if (!hasEnraged && getHp() < (maxHp * 0.5)) {
+    @Override
+    public void takeDamage(int damage) {
+        super.takeDamage(damage);
+        // Auto-trigger enrage when HP drops below 30% (once per battle)
+        if (!hasEnraged && getHp() > 0 && getHp() < (maxHp * 0.3)) {
             attackPower += enrageAtkBuff[level];
             hasEnraged = true;
+            System.out.println(id + " ENRAGES! Attack power increased by " + enrageAtkBuff[level] + "! (now " + attackPower + ")");
         }
+    }
+
+    // Call this between battles to reset enrage state
+    public void resetEnrage() {
+        hasEnraged = false;
+    }
+
+    public boolean hasEnraged() {
+        return hasEnraged;
     }
 }
